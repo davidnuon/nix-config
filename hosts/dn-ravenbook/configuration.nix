@@ -12,7 +12,7 @@
     base.enable = true;
     nix-infra.nixcache.client.enable = true;
     desktop = {
-      aero.enable = true;
+      kde.enable = true;
       flatpak.enable = true;
     };
     virtualization.docker.enable = true;

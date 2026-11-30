@@ -41,7 +41,7 @@
       enableDefaultPackages = true;
       packages = with pkgs; [
         ubuntu-classic
-        vazir-fonts
+        vazirmatn
         noto-fonts
         noto-fonts-cjk-sans
         noto-fonts-color-emoji
