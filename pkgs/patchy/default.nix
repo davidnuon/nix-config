@@ -14,13 +14,13 @@
 }:
 stdenv.mkDerivation rec {
   pname = "patchy";
-  version = "1.26";
+  version = "1.45";
 
   src = fetchFromGitHub {
     owner = "SethRobinson";
     repo = "Patchy";
     rev = "v${version}";
-    hash = "sha256-HVmTl2c0JGLJULVyPuCDKuo4cGsVKtDoN2oczOaa4gc=";
+    hash = "sha256-0tgjfVR3CINv97aV4ERaCLZArr5J19D2ohkNJXAZfp0=";
   };
 
   postPatch = ''
