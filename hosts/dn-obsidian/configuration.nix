@@ -9,6 +9,7 @@
 }: {
   mixins = {
     base.enable = true;
+    server.enable = true;
     tools = {
       agy.enable = true;
     };
@@ -55,6 +56,7 @@
   services.avahi.enable = true;
 
   networking.hostName = "dn-obsidian";
+  networking.networkmanager.wifi.powersave = false;
 
   programs.ssh.forwardX11 = true;
   services.openssh.settings.X11Forwarding = true;
