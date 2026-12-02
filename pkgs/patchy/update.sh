@@ -2,7 +2,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGE_FILE="$SCRIPT_DIR/package.nix"
+PACKAGE_FILE="$SCRIPT_DIR/default.nix"
 
 echo "Checking latest release of SethRobinson/Patchy..."
 LATEST_TAG=$(curl -s "https://api.github.com/repos/SethRobinson/Patchy/releases/latest" | grep -Po '"tag_name": "\K.*?(?=")')
