@@ -66,6 +66,11 @@
       };
     };
 
+    programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+
     # Set your time zone.
     time.timeZone = "America/Los_Angeles";
   };
