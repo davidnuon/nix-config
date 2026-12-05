@@ -76,10 +76,7 @@ in {
       options = ["mode=0755"];
     };
     "/iso" = {
-      device =
-        if config.boot.initrd.systemd.enable
-        then "/dev/disk/by-label/${config.isoImage.volumeID}"
-        else "/dev/root";
+      device = "/dev/disk/by-label/${config.isoImage.volumeID}";
       fsType = "iso9660";
       neededForBoot = true;
       noCheck = true;
@@ -87,7 +84,7 @@ in {
     };
     "/nix/.ro-store" = {
       fsType = "squashfs";
-      device = "${lib.optionalString config.boot.initrd.systemd.enable "/sysroot"}/iso/nix-store.squashfs";
+      device = "/sysroot/iso/nix-store.squashfs";
       options = ["loop" "ro"];
       neededForBoot = true;
     };
