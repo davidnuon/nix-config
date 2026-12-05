@@ -13,6 +13,7 @@ args: let
       ts100-driver = prev.callPackage ./ts100-driver {};
       officecraft = prev.callPackage ./officecraft {};
       nexon-launcher = prev.callPackage ./nexon-launcher {};
+      storyboarder = prev.callPackage ./storyboarder {};
 
       # Unstable nixpkgs instance
       unstable =

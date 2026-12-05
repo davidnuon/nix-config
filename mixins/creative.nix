@@ -66,6 +66,9 @@ in {
     davinci-resolve = {
       enable = lib.mkEnableOption "DaVinci Resolve";
     };
+    storyboarder = {
+      enable = lib.mkEnableOption "Storyboarder";
+    };
   };
 
   # Preserve programs.artcraft for custom options
@@ -180,6 +183,13 @@ in {
     (lib.mkIf cfg.davinci-resolve.enable {
       environment.systemPackages = with pkgs; [
         davinci-resolve
+      ];
+    })
+
+    # Storyboarder
+    (lib.mkIf cfg.storyboarder.enable {
+      environment.systemPackages = [
+        pkgs.storyboarder
       ];
     })
   ];
