@@ -29,6 +29,7 @@
       officecraft.enable = true;
       patchy.enable = true;
       photogimp.enable = true;
+      storyboarder.enable = true;
     };
 
     gaming = {
