@@ -22,7 +22,7 @@
     system.tailscale.enable = true;
     nix-infra = {
       nixcache.server.enable = true;
-      buildbot.enable = true;
+      nixbot.enable = true;
       remote-builder.client.enable = true;
     };
 

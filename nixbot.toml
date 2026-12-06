@@ -1,0 +1,3 @@
+# nixbot configuration
+# Tells nixbot which flake attribute to evaluate and build
+attribute = "hydraJobs"

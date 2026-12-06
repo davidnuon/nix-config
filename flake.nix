@@ -35,8 +35,8 @@
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
 
-    buildbot-nix.url = "github:nix-community/buildbot-nix";
-    buildbot-nix.inputs.nixpkgs.follows = "nixpkgs";
+    nixbot.url = "github:Mic92/nixbot";
+    nixbot.inputs.nixpkgs.follows = "nixpkgs";
 
     graphite-editor.url = "github:GraphiteEditor/Graphite";
     graphite-editor.inputs.nixpkgs.follows = "nixpkgs-unstable";
