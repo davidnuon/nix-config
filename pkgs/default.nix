@@ -42,6 +42,12 @@ args: let
       msitools = prev.msitools.overrideAttrs (_: {
         doCheck = false;
       });
+
+      # Silence deprecation warning for mingwW64 in 26.11 (replaced by mingw-msvcrt-x86_64)
+      # which causes buildbot nix-eval-jobs to abort when abort-on-warn is true.
+      pkgsCross = prev.pkgsCross // {
+        mingwW64 = prev.pkgsCross.mingw-msvcrt-x86_64;
+      };
     }
     // (
       if inputs ? affinity-nix && inputs.affinity-nix ? overlays.default

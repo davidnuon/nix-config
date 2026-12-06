@@ -2,14 +2,11 @@
   config,
   pkgs,
   lib,
-  buildbot-nix,
+  nixbot,
   builders ? (import ../builders.nix),
   ...
 }: let
   cfg = config.mixins.nix-infra;
-
-  # Buildbot
-  workerPassword = "buildbot-local-worker-pass";
 
   # Hydra
   cfgHydra = config.services.hydra;
@@ -21,13 +18,12 @@
   selectedMachines = map (name: builders.machines.${name}) remoteBuilderCfg.targets;
 in {
   imports = [
-    buildbot-nix.nixosModules.buildbot-master
-    buildbot-nix.nixosModules.buildbot-worker
+    nixbot.nixosModules.nixbot
   ];
 
   options.mixins.nix-infra = {
-    buildbot = {
-      enable = lib.mkEnableOption "Buildbot master and worker";
+    nixbot = {
+      enable = lib.mkEnableOption "Nixbot CI server";
     };
 
     hydra = {
@@ -80,26 +76,17 @@ in {
   };
 
   config = lib.mkMerge [
-    # Buildbot
-    (lib.mkIf cfg.buildbot.enable {
-      services.buildbot-nix.master = {
+    # Nixbot
+    (lib.mkIf cfg.nixbot.enable {
+      services.nixbot = {
         enable = true;
         domain = lib.mkDefault "localhost";
-        authBackend = "none";
         allowUnauthenticatedControl = true;
-        enableNginx = true;
+        nginx.enable = true;
         buildSystems = [
           "x86_64-linux"
           "aarch64-linux"
         ];
-
-        workersFile = pkgs.writeText "workers.json" (builtins.toJSON [
-          {
-            name = config.networking.hostName;
-            pass = workerPassword;
-            cores = 8;
-          }
-        ]);
 
         pullBased = {
           repositories = {
@@ -112,16 +99,11 @@ in {
         };
       };
 
-      services.buildbot-nix.worker = {
-        enable = true;
-        workerPasswordFile = pkgs.writeText "worker-password" workerPassword;
-      };
-
       # Allow access via IP or hostname
       networking.firewall.allowedTCPPorts = [80 443];
 
-      # Fix: Allow buildbot worker to talk to the local Nix daemon
-      nix.settings.trusted-users = ["root" "buildbot-worker"];
+      # Allow nixbot to talk to the local Nix daemon
+      nix.settings.trusted-users = ["root" "nixbot"];
     })
 
     # Hydra

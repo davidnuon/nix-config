@@ -28,7 +28,7 @@ in {
     (lib.mkIf cfg.garage.enable {
       services.garage = {
         enable = true;
-        package = lib.mkDefault pkgs.garage;
+        package = lib.mkDefault pkgs.garage_2;
 
         settings = {
           replication_factor = lib.mkDefault 1;
