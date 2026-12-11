@@ -30,6 +30,7 @@
       patchy.enable = true;
       photogimp.enable = true;
       storyboarder.enable = true;
+      davinci-resolve.enable = true;
     };
 
     gaming = {
