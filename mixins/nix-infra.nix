@@ -97,6 +97,11 @@ in {
             };
           };
         };
+
+        effects.perRepoSecretFiles = lib.mkIf (config ? sops && config.sops.templates ? "nixbot-effects-secrets.json") {
+          "pull_based:davidnuon/nix-config" =
+            config.sops.templates."nixbot-effects-secrets.json".path;
+        };
       };
 
       # Allow access via IP or hostname
