@@ -86,7 +86,7 @@
 
   services.avahi.enable = true;
 
-  programs.forge-mtg.useHead = true;
+  programs.forge-mtg.useHead = false;
 
   system.stateVersion = "25.11"; # Did you read the comment?
 }
