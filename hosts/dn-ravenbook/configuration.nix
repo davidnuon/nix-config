@@ -16,7 +16,10 @@
       flatpak.enable = true;
     };
     virtualization.docker.enable = true;
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     tools.guix.enable = true;
   };
 

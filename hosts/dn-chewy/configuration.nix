@@ -12,7 +12,10 @@
     base.enable = true;
     nix-infra.nixcache.client.enable = true;
     virtualization.docker.enable = true;
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     desktop.flatpak.enable = true;
     creative.affinity.enable = true;
     hardware.ts100-driver.enable = true;

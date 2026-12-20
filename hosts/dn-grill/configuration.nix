@@ -11,7 +11,10 @@
       docker.enable = true;
       libvirt.enable = true;
     };
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     desktop.flatpak.enable = true;
   };
   # Bootloader.

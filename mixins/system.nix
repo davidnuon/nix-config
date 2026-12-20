@@ -8,6 +8,10 @@
   cfg = config.mixins.system;
 in {
   options.mixins.system = {
+    bootvine = {
+      enable = lib.mkEnableOption "Bootvine live systemd boot/shutdown dependency tree";
+    };
+
     tailscale = {
       enable = lib.mkEnableOption "Tailscale";
     };
@@ -18,6 +22,18 @@ in {
   };
 
   config = lib.mkMerge [
+    # Bootvine
+    (lib.mkIf cfg.bootvine.enable {
+      assertions = [
+        {
+          assertion = !config.boot.plymouth.enable;
+          message = "mixins.system.bootvine is incompatible with boot.plymouth.enable = true.";
+        }
+      ];
+
+      services.bootvine.enable = true;
+    })
+
     # Tailscale
     (lib.mkIf cfg.tailscale.enable {
       networking.firewall.checkReversePath = "loose";

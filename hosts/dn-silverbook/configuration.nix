@@ -16,7 +16,10 @@
       remote-desktop.enable = true;
       flatpak.enable = true;
     };
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     creative.libreoffice.enable = true;
 
     gaming = {

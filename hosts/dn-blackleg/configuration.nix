@@ -28,7 +28,10 @@
       docker.enable = true;
       waydroid.enable = true;
     };
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     gaming.forge-mtg.enable = true;
   };
 
