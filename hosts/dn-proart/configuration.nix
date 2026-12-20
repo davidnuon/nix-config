@@ -19,7 +19,10 @@
       remote-desktop.enable = true;
       flatpak.enable = true;
     };
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     tools.agy.enable = true;
 
     creative = {

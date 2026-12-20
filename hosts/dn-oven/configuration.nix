@@ -11,7 +11,10 @@
   mixins = {
     base.enable = true;
     virtualization.docker.enable = true;
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     desktop.flatpak.enable = true;
   };
 

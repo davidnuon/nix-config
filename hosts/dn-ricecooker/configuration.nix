@@ -15,6 +15,7 @@
     tools.agy.enable = true;
     desktop.flatpak.enable = true;
     system = {
+      bootvine.enable = true;
       tailscale.enable = true;
       garage.enable = true;
     };

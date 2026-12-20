@@ -19,7 +19,10 @@
       kde.enable = true;
       flatpak.enable = true;
     };
-    system.tailscale.enable = true;
+    system = {
+      bootvine.enable = true;
+      tailscale.enable = true;
+    };
     nix-infra = {
       nixcache.server.enable = true;
       nixbot.enable = true;
